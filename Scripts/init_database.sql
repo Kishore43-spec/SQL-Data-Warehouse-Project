@@ -22,28 +22,29 @@ proper backups before running the scripts
 use master
 go
 
---drop and recreate the 'datawarehouse' database
-
-if exists( select 1 from sys.databases where name = 'datawarehouse')
+if exists( select 1 from sys.databases where name  = 'datawarehouse') 
 begin
-alter database datawarehouse 
+alter database datawarehouse
 set single_user with rollback immediate;
-
 drop database datawarehouse;
+end
+go
 
-end 
-
---create the database 'datawarehouse'
+--create the 'datawarehouse' database
 create database datawarehouse
+go
 
+--use database
 use datawarehouse
+go
 
---create the schemas
-
+--create schemas 
 create schema bronze
 go
+
 create schema sliver
 go
+
 create schema gold
 go
 
