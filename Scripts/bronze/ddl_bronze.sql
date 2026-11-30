@@ -21,13 +21,13 @@ Run these script to re-defined the DDL structure of 'bronze' Tables.
 		drop table bronze.crm_cust_info
 		Begin
 		create table bronze.crm_cust_info(
-			cst_id int,
-			cst_key varchar(50),
-			cst_firstname varchar(50),
-			cst_lastname varchar(50),
+			cst_id             int,
+			cst_key            varchar(50),
+			cst_firstname      varchar(50),
+			cst_lastname       varchar(50),
 			cst_marital_status varchar(50),
-			cst_gndr varchar(50),
-			cst_create_date date
+			cst_gndr           varchar(50),
+			cst_create_date    date
 		)
 		end
 
@@ -36,13 +36,13 @@ Run these script to re-defined the DDL structure of 'bronze' Tables.
 		drop table bronze.crm_pdf_info
 		Begin
 			create table bronze.crm_pdf_info(
-			prd_id int,
-			prd_key varchar(50),
-			prd_nm varchar(50),
-			prd_cost int,
-			prd_line varchar(50),
+			prd_id       int,
+			prd_key      varchar(50),
+			prd_nm       varchar(50),
+			prd_cost     int,
+			prd_line     varchar(50),
 			prd_start_dt datetime,
-			prd_end_dt datetime
+			prd_end_dt   datetime
 			)
 		end
 
@@ -51,15 +51,15 @@ Run these script to re-defined the DDL structure of 'bronze' Tables.
 		begin
 		create table bronze.crm_sales_details
 		(
-			sls_ord_num varchar(50),
-			sls_prd_key varchar(50),
-			sls_cust_id int,
+			sls_ord_num  varchar(50),
+			sls_prd_key  varchar(50),
+			sls_cust_id  int,
 			sls_order_id int,
-			sls_ship_dt int,
-			sls_due_dt int,
-			sls_sales int,
+			sls_ship_dt  int,
+			sls_due_dt   int,
+			sls_sales    int,
 			sls_quantity int,
-			sls_price int
+			sls_price    int
 
 		)
 		end
@@ -76,9 +76,9 @@ Run these script to re-defined the DDL structure of 'bronze' Tables.
 		begin
 		create table bronze.erp_cust_az12
 		(
-			cid varchar(50),
+			cid   varchar(50),
 			bdate datetime,
-			gen varchar(50)
+			gen   varchar(50)
 		)
 		end
 
@@ -87,7 +87,7 @@ Run these script to re-defined the DDL structure of 'bronze' Tables.
 		Begin
 		create table bronze.erp_loc_a101
 		(
-			cid varchar(50),
+			cid   varchar(50),
 			cntry varchar(50)
 		)
 		end
@@ -97,9 +97,9 @@ Run these script to re-defined the DDL structure of 'bronze' Tables.
 		begin
 		create table bronze.erp_px_cat_g1v2
 		(
-			id varchar(50),
-			cat varchar(50),
-			suncat varchar(50),
+			id       varchar(50),
+			cat      varchar(50),
+			suncat   varchar(50),
 			maintain varchar(50)
 		)
 		end
