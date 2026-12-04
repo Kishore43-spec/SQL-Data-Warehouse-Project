@@ -23,7 +23,7 @@ Usage Example:
 
 
 
-create or alter procedure sliver.load_sliver 
+create or alter procedure silver.load_silver 
 as
 begin
 declare @start_time date , @end_time date , @batch_start_time date, @batch_end_time date
@@ -37,12 +37,12 @@ declare @start_time date , @end_time date , @batch_start_time date, @batch_end_t
     print 'loading crm table';
     print'-----------------------------------------------------';
 
-        --loading sliver.crm_cust_info
+        --loading silver.crm_cust_info
         set @start_time = getdate()
         print '>> Truncating table: silver.crm_cust_info';
-        Truncate table sliver.crm_cust_info
+        Truncate table silver.crm_cust_info
         print '>> Inserting Data Into: silver.crm_cust_info';
-        insert into sliver.crm_cust_info
+        insert into silver.crm_cust_info
         (
             cst_id,
             cst_key,
@@ -77,14 +77,14 @@ declare @start_time date , @end_time date , @batch_start_time date, @batch_end_t
         )t
         where flag = 1 
         set @end_time = getdate()
-        print'Data Load to sliver.crm_cust_info :' + cast(datediff(second, @start_time, @end_time) as varchar)
+        print'Data Load to silver.crm_cust_info :' + cast(datediff(second, @start_time, @end_time) as varchar)
 
-        --loading sliver.crm_prd_info
+        --loading silver.crm_prd_info
         set @start_time = getdate()
-        print '>> Truncating table: sliver.crm_prd_info';
-        Truncate table sliver.crm_prd_info
-        print '>> Inserting Data Into: sliver.crm_prd_info';
-        insert into sliver.crm_prd_info
+        print '>> Truncating table: silver.crm_prd_info';
+        Truncate table silver.crm_prd_info
+        print '>> Inserting Data Into: silver.crm_prd_info';
+        insert into silver.crm_prd_info
         (
             prd_id,
             cat_id,
@@ -113,15 +113,15 @@ declare @start_time date , @end_time date , @batch_start_time date, @batch_end_t
             over(partition by prd_key order by prd_start_dt )- 1 as date) as prd_date  --calculate the end date as one day before the next start date 
         from bronze.crm_prd_info
         set @end_time = getdate()
-        print'Data Load to sliver.crm_prd_info :' + cast(datediff(second, @start_time, @end_time) as varchar)
+        print'Data Load to silver.crm_prd_info :' + cast(datediff(second, @start_time, @end_time) as varchar)
 
 
-        --loading sliver.crm_sales_details
+        --loading silver.crm_sales_details
         set @start_time = getdate()
-        print '>> Truncating table: sliver.crm_sales_details';
-        Truncate table sliver.crm_sales_details
-        print '>> Inserting Data Into: sliver.crm_sales_details';
-        insert into sliver.crm_sales_details
+        print '>> Truncating table: silver.crm_sales_details';
+        Truncate table silver.crm_sales_details
+        print '>> Inserting Data Into: silver.crm_sales_details';
+        insert into silver.crm_sales_details
         (
             sls_ord_num,
             sls_prd_key,
@@ -157,19 +157,19 @@ declare @start_time date , @end_time date , @batch_start_time date, @batch_end_t
 	            end sls_new_price --derive price if original value is invalid
         from bronze.crm_sales_details
         set @end_time = getdate()
-        print'Data Load to sliver.crm_sales_details :' + cast(datediff(second, @start_time, @end_time) as varchar)
+        print'Data Load to silver.crm_sales_details :' + cast(datediff(second, @start_time, @end_time) as varchar)
 
 
         print '-----------------------------------------------------';
         print 'loading erp table';
         print'-----------------------------------------------------';
 
-        --loading sliver.erp_cust_az12
+        --loading silver.erp_cust_az12
         set @start_time = getdate()
-        print '>> Truncating table: sliver.erp_cust_az12';
-        Truncate table sliver.erp_cust_az12
-        print '>> Inserting Data Into: sliver.erp_cust_az12';
-        insert into sliver.erp_cust_az12
+        print '>> Truncating table: silver.erp_cust_az12';
+        Truncate table silver.erp_cust_az12
+        print '>> Inserting Data Into: silver.erp_cust_az12';
+        insert into silver.erp_cust_az12
         (
             cid,
             bdate,
@@ -189,14 +189,14 @@ declare @start_time date , @end_time date , @batch_start_time date, @batch_end_t
             end gen --normalize unknow values and handle unknown values
         from bronze.erp_cust_az12
         set @end_time = getdate()
-        print'Data Load to sliver.erp_cust_az12 :' + cast(datediff(second, @start_time, @end_time) as varchar)
+        print'Data Load to silver.erp_cust_az12 :' + cast(datediff(second, @start_time, @end_time) as varchar)
 
-        --loading sliver.erp_loc_a101
+        --loading silver.erp_loc_a101
         set @start_time = getdate()
-        print '>> Truncating table: sliver.erp_loc_a101';
-        Truncate table sliver.erp_loc_a101
-        print '>> Inserting Data Into: sliver.erp_loc_a101';
-        insert into sliver.erp_loc_a101
+        print '>> Truncating table: silver.erp_loc_a101';
+        Truncate table silver.erp_loc_a101
+        print '>> Inserting Data Into: silver.erp_loc_a101';
+        insert into silver.erp_loc_a101
         (
             cid,
             cntry
@@ -210,15 +210,15 @@ declare @start_time date , @end_time date , @batch_start_time date, @batch_end_t
             end cntry--normalization and handle missing or blank country codes
         from bronze.erp_loc_a101
         set @end_time = getdate()
-        print'Data Load to  sliver.erp_loc_a101 :' + cast(datediff(second, @start_time, @end_time) as varchar)
+        print'Data Load to  silver.erp_loc_a101 :' + cast(datediff(second, @start_time, @end_time) as varchar)
 
 
-        --loading sliver.erp_px_cat_g1v2
+        --loading silver.erp_px_cat_g1v2
         set @start_time = getdate()
-        print '>> Truncating table: sliver.erp_px_cat_g1v2';
-        Truncate table sliver.erp_px_cat_g1v2
-        print '>> Inserting Data Into: sliver.erp_px_cat_g1v2';
-        insert into sliver.erp_px_cat_g1v2
+        print '>> Truncating table: silver.erp_px_cat_g1v2';
+        Truncate table silver.erp_px_cat_g1v2
+        print '>> Inserting Data Into: silver.erp_px_cat_g1v2';
+        insert into silver.erp_px_cat_g1v2
         (
             id,
             cat,
@@ -233,20 +233,22 @@ declare @start_time date , @end_time date , @batch_start_time date, @batch_end_t
             maintenance
         from bronze.erp_px_cat_g1v2
         set @end_time = getdate()
-        print'Data Load to  sliver.erp_px_cat_g1v2 : ' + cast(datediff(second, @start_time, @end_time) as varchar)
+        print'Data Load to  silver.erp_px_cat_g1v2 : ' + cast(datediff(second, @start_time, @end_time) as varchar)
 
 
         set @batch_end_time = getdate()
         print '-------------------------------------------------';
         print 'loading sliver layer is completed';
-        print '<<Total time to load the data in sliver layer : ' + cast(datediff(second,@batch_start_time , @batch_end_time) as varchar);
+        print '<<Total time to load the data in silver layer : ' + cast(datediff(second,@batch_start_time , @batch_end_time) as varchar);
         print '-------------------------------------------------';
 
     end try
     begin catch
-        print'<<Error occuring during loading the data to sliver layer';
+        print'<<Error occuring during loading the data to silver layer';
         print 'error message' + error_message();
         print 'error number' + cast(error_number() as varchar(10));
     end catch
 end
+
+
 
