@@ -22,62 +22,64 @@ Usage Notes:
 -- ====================================================================
 -- Check for NULLs or Duplicates in Primary Key
 -- Expectation: No Results
-SELECT
+
+
+Select
     cst_id,
-    COUNT(*)
-FROM silver.crm_cust_info
-GROUP BY cst_id
-HAVING COUNT(*) > 1 OR cst_id IS NULL;
+    count(*)
+from silver.crm_cust_info
+group by cst_id
+having count(*) > 1 OR cst_id IS NULL;
 
 -- Check for Unwanted Spaces
 -- Expectation: No Results
-SELECT
+select
     cst_key
-FROM silver.crm_cust_info
-WHERE cst_key != TRIM(cst_key);
+from silver.crm_cust_info
+where cst_key != TRIM(cst_key);
 
 -- Data Standardization & Consistency
-SELECT DISTINCT
-    cst_marital_status
-FROM silver.crm_cust_info;
+Select distinct
+    cst_material_status
+from silver.crm_cust_info;
 
 -- ====================================================================
 -- Checking 'silver.crm_prd_info'
 -- ====================================================================
 -- Check for NULLs or Duplicates in Primary Key
 -- Expectation: No Results
-SELECT
+Select
     prd_id,
-    COUNT(*)
-FROM silver.crm_prd_info
-GROUP BY prd_id
-HAVING COUNT(*) > 1 OR prd_id IS NULL;
+    count(*)
+from silver.crm_prd_info
+group by prd_id
+having count(*) > 1 OR prd_id IS NULL;
 
 -- Check for Unwanted Spaces
 -- Expectation: No Results
-SELECT
+select
     prd_nm
-FROM silver.crm_prd_info
-WHERE prd_nm != TRIM(prd_nm);
+from silver.crm_prd_info
+where prd_nm != TRIM(prd_nm);
 
 -- Check for NULLs or Negative Values in Cost
 -- Expectation: No Results
-SELECT
+Select
     prd_cost
-FROM silver.crm_prd_info
-WHERE prd_cost < 0 OR prd_cost IS NULL;
+from silver.crm_prd_info
+Where prd_cost < 0 OR prd_cost IS NULL;
 
 -- Data Standardization & Consistency
-SELECT DISTINCT
+SELECT distinct
     prd_line
 FROM silver.crm_prd_info;
 
 -- Check for Invalid Date Orders (Start Date > End Date)
 -- Expectation: No Results
-SELECT
+Select
     *
-FROM silver.crm_prd_info
-WHERE prd_end_dt < prd_start_dt;
+from silver.crm_prd_info
+where prd_end_dt < prd_start_dt;
 
 -- ====================================================================
 -- Checking 'silver.crm_sales_details'
@@ -85,76 +87,77 @@ WHERE prd_end_dt < prd_start_dt;
 -- Check for Invalid Dates
 -- Note: this check reads bronze, because silver already stores these columns as real dates
 -- Expectation: No Invalid Dates
-SELECT
-    NULLIF(sls_due_dt, 0) AS sls_due_dt
-FROM bronze.crm_sales_details
-WHERE sls_due_dt <= 0
+select
+    nullif(sls_due_dt, 0) AS sls_due_dt
+from bronze.crm_sales_details
+where sls_due_dt <= 0
     OR LEN(sls_due_dt) != 8
     OR sls_due_dt > 20500101
     OR sls_due_dt < 19000101;
 
 -- Check for Invalid Date Orders (Order Date > Shipping/Due Dates)
 -- Expectation: No Results
-SELECT
+select
     *
-FROM silver.crm_sales_details
-WHERE sls_order_dt > sls_ship_dt
-   OR sls_order_dt > sls_due_dt;
+from silver.crm_sales_details
+where sls_ord_dt > sls_ship_dt
+   OR sls_ord_dt > sls_due_dt;
 
 -- Check Data Consistency: Sales = Quantity * Price
 -- Expectation: No Results
-SELECT DISTINCT
+SELECT distinct
     sls_sales,
     sls_quantity,
     sls_price
-FROM silver.crm_sales_details
-WHERE sls_sales != sls_quantity * sls_price
+from silver.crm_sales_details
+where sls_sales != sls_quantity * sls_price
    OR sls_sales IS NULL
    OR sls_quantity IS NULL
    OR sls_price IS NULL
    OR sls_sales <= 0
    OR sls_quantity <= 0
    OR sls_price <= 0
-ORDER BY sls_sales, sls_quantity, sls_price;
+order by sls_sales, sls_quantity, sls_price;
 
 -- ====================================================================
 -- Checking 'silver.erp_cust_az12'
 -- ====================================================================
 -- Identify Out-of-Range Dates
 -- Expectation: Birthdates between 1924-01-01 and Today
-SELECT DISTINCT
+select distinct
     bdate
-FROM silver.erp_cust_az12
-WHERE bdate < '1924-01-01'
+from silver.erp_cust_az12
+where bdate < '1924-01-01'
    OR bdate > GETDATE();
 
 -- Data Standardization & Consistency
-SELECT DISTINCT
+select distinct
     gen
-FROM silver.erp_cust_az12;
+from silver.erp_cust_az12;
 
 -- ====================================================================
 -- Checking 'silver.erp_loc_a101'
 -- ====================================================================
 -- Data Standardization & Consistency
-SELECT DISTINCT
+select distinct
     cntry
-FROM silver.erp_loc_a101
-ORDER BY cntry;
+from silver.erp_loc_a101
+order by cntry;
 
 -- ====================================================================
 -- Checking 'silver.erp_px_cat_g1v2'
 -- ====================================================================
 -- Check for Unwanted Spaces
 -- Expectation: No Results
-SELECT
+select
     *
-FROM silver.erp_px_cat_g1v2
-WHERE cat != TRIM(cat)
+from silver.erp_px_cat_g1v2
+where cat != TRIM(cat)
    OR subcat != TRIM(subcat)
    OR maintenance != TRIM(maintenance);
 
 -- Data Standardization & Consistency
-SELECT DISTINCT
+select distinct
     maintenance
-FROM silver.erp_px_cat_g1v2;
+from silver.erp_px_cat_g1v2;
+
