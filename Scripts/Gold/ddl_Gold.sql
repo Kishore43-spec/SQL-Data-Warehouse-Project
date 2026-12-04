@@ -17,13 +17,15 @@ Usage:
 */
 
 
+
+
 --====================================================
 --create dim table: customer
 --====================================================
-if object_id('gold.dim_customer','v') is not null
-drop view gold.dim_customer
+if object_id('gold.dim_customers','v') is not null
+drop view gold.dim_customers
 go
-create or alter view gold.dim_customer as
+create or alter view gold.dim_customers as
 select 
     row_number() over(order by cst_id) as customer_key,
 	ci.cst_id as customer_id,
@@ -37,10 +39,10 @@ select
 	end as gender,
     ca.bdate as birthdate,
     ci.cst_create_date as create_date
-from sliver.crm_cust_info ci
-left join sliver.erp_cust_az12 ca
+from silver.crm_cust_info ci
+left join silver.erp_cust_az12 ca
 on ci.cst_key = ca.cid
-left join sliver.erp_loc_a101 la
+left join silver.erp_loc_a101 la
 on ci.cst_key = la.cid
 go
 
@@ -63,8 +65,8 @@ select
 	pn.prd_cost as cost,
 	pn.prd_line as product_line,
 	pn.prd_start_dt as start_date
-from sliver.crm_prd_info pn
-left join sliver.erp_px_cat_g1v2 pc
+from silver.crm_prd_info pn
+left join silver.erp_px_cat_g1v2 pc
 on pn.cat_id = pc.id
 where prd_end_dt is null -- Fliter out all historical data 
 go
@@ -86,11 +88,16 @@ select
 	sd.sls_sales as sales_amount,
 	sd.sls_quantity as quantity,
 	sd.sls_price as price
-from sliver.crm_sales_details sd
+from silver.crm_sales_details sd
 left join gold.dim_products pr
 on sd.sls_prd_key = pr.product_number
-left join gold.dim_customer cu
+left join gold.dim_customers cu
 on sd.sls_cust_id = cu.customer_id
 order by sls_ord_num
 go
+
+
+
+
+
 
