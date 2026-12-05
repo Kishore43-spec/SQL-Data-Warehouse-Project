@@ -47,3 +47,32 @@ This document outlines the naming conventions used for schemas, tables, views, c
 | `fact_` | Fact table | `fact_sales` |
 | `report_` | Report table | `report_customers`, `report_sales_monthly` |
 
+
+## Column Naming Conventions
+
+### Surrogate Keys
+
+- All primary keys in dimension tables must use the suffix `_key`.
+- `<table_name>_key`
+  - `<table_name>`: Refers to the name of the table or entity the key belongs to.
+  - `_key`: A suffix indicating that this column is a surrogate key.
+  - Example: `customer_key` → Surrogate key in the `dim_customers` table.
+
+### Technical Columns
+
+- All technical columns must start with the prefix `dwh_`, followed by a descriptive name indicating the column's purpose.
+- `dwh_<column_name>`
+  - `dwh`: Prefix exclusively for system-generated metadata.
+  - `<column_name>`: Descriptive name indicating the column's purpose.
+  - Example: `dwh_create_date` → System-generated column used to store the date when the record was loaded into the warehouse.
+
+## Stored Procedure
+
+- All stored procedures used for loading data must follow the naming pattern:
+- `load_<layer>`
+  - `<layer>`: Represents the layer being loaded, such as `bronze`, `silver`, or `gold`.
+  - Example:
+    - `load_bronze` → Stored procedure for loading data into the Bronze layer.
+    - `load_silver` → Stored procedure for loading data into the Silver layer.
+
+
